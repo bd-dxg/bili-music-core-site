@@ -4,6 +4,9 @@ import { releaseChanges, type ReleaseChange } from '../../data/release'
 import { release } from '../../data/copy/zh'
 import Reveal from './Reveal.vue'
 
+/** 「v1.1.0 完整发布说明」：版本号跟 site.ts 走 */
+const moreLabel = release.more.replace('{version}', VERSION)
+
 /** 卡片图标：图标在这里映射成内联 svg（Lucide，ISC） */
 const icons: Record<ReleaseChange['icon'], string> = {
   longshot:
@@ -17,6 +20,12 @@ const icons: Record<ReleaseChange['icon'], string> = {
   audio:
     '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
   fix: '<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  external:
+    '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+  list: '<path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/>',
+  hash: '<path d="M4 9h16"/><path d="M4 15h16"/><path d="M10 3 8 21"/><path d="M16 3l-2 18"/>',
+  search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  unlock: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
 }
 
 const kindLabels: Record<ReleaseChange['kind'], string> = {
@@ -66,7 +75,7 @@ const kindLabels: Record<ReleaseChange['kind'], string> = {
     </div>
 
     <Reveal as="p" class="bmc-footnote bmc-footnote--center" :delay="160">
-      <a :href="RELEASE_URL" target="_blank" rel="noopener">{{ release.more }}</a
+      <a :href="RELEASE_URL" target="_blank" rel="noopener">{{ moreLabel }}</a
       >{{ release.moreNote }}
     </Reveal>
   </section>

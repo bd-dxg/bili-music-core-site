@@ -29,7 +29,7 @@ pnpm exec tsc --noEmit # 类型检查（strict）
 
 ## 发版时改哪里
 
-1. `data/site.ts` 的 `VERSION`（当前 `v1.0.0`）——下载按钮文字、官方直链、镜像直链都跟着变
+1. `data/site.ts` 的 `VERSION`（当前 `v1.1.0`）——下载按钮文字、官方直链、镜像直链都跟着变
 2. 同文件 `ASSET_NAME` 模板（`bili-music-core-${VERSION}-win-x64.exe`）：产品仓库改了资产命名就要同步
 3. 体积有变化时：`downloadInfo.packageSize` 与 `stats` 里 `fileSize` 的 `value`
 4. `data/release.ts` 的 `releaseChanges`：跟产品仓库 `docs/release-notes/<版本>.md` 对齐
@@ -38,7 +38,7 @@ pnpm exec tsc --noEmit # 类型检查（strict）
 改完用下面这条验一次，两条都返回 `200` 才算对：
 
 ```powershell
-$asset = 'https://github.com/bd-dxg/bili-music-core/releases/download/v1.0.0/bili-music-core-v1.0.0-win-x64.exe'
+$asset = 'https://github.com/bd-dxg/bili-music-core/releases/download/v1.1.0/bili-music-core-v1.1.0-win-x64.exe'
 curl.exe -sIL -o NUL -w "%{http_code}`n" $asset
 curl.exe -sIL -o NUL -w "%{http_code}`n" "https://v4.gh-proxy.org/$asset"
 ```
