@@ -4,7 +4,7 @@
  *
  * 数据出处：
  * - 体积 / 内存：产品仓库 `README.md`「性能与资源占用」与 `docs/PHASE7_VERIFICATION.md`
- * - 版本与下载：产品仓库 `Cargo.toml` 与 GitHub Releases（v1.0.0 资产名与体积已核对）
+ * - 版本与下载：产品仓库 `Cargo.toml` 与 GitHub Releases（v1.1.0 资产名与体积已核对）
  */
 
 export interface StatFact {
@@ -22,7 +22,7 @@ export const ISSUES_URL = `${REPO_URL}/issues`
 export const REFERENCE_URL = 'https://github.com/licpp/BiliMusic-Desktop'
 
 /** 当前版本号（由作者维护：改这里，下载地址与徽标同步变） */
-export const VERSION = 'v1.0.0'
+export const VERSION = 'v1.1.0'
 
 /** 当前版本的 Release 页面 */
 export const RELEASE_URL = `${RELEASES_URL}/tag/${VERSION}`
@@ -41,7 +41,7 @@ export const DOWNLOAD_MIRROR_URL = `${MIRROR_PREFIX}${DOWNLOAD_URL}`
 /** 下载卡片里与语言无关的部分（说明文字在文案层） */
 export const downloadInfo = {
   platform: 'Windows 10 / 11 x64',
-  packageSize: '20 MB',
+  packageSize: '21 MB',
 } as const
 
 /** 首屏海报：`/images/hero.webp`，尺寸为图片真实像素 */
@@ -51,7 +51,7 @@ export const stats: StatFact[] = [
   { key: 'idleMemory', value: '8', unit: 'MB' },
   { key: 'playMemory', value: '12', unit: 'MB' },
   { key: 'process', value: '1', unit: '个进程' },
-  { key: 'fileSize', value: '20', unit: 'MB' },
+  { key: 'fileSize', value: '21', unit: 'MB' },
   { key: 'webview', value: '0', unit: 'MB' },
   { key: 'runtime', value: '0', unit: '个' },
 ]

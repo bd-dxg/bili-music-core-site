@@ -43,6 +43,7 @@ export interface SiteCopy {
     /** 徽标前缀，后面跟 site.ts 的 VERSION */
     latest: string
     title: string
+    /** 含 {version} */
     more: string
     moreNote: string
   }

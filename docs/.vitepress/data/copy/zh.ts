@@ -36,7 +36,7 @@ export const demoImages: SiteCopy['demoImages'] = {
 export const release: SiteCopy['release'] = {
   latest: '最近一次更新',
   title: '这次改了什么',
-  more: 'v1.0.0 完整发布说明',
+  more: '{version} 完整发布说明',
   moreNote: '（在 GitHub Releases 查看）',
 }
 
