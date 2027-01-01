@@ -1,0 +1,56 @@
+name: 部署官网
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 同时只跑一次部署，不取消进行中的运行，避免线上产物被中断
+concurrency:
+  group: deploy-to-server
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    name: 构建并部署官网
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检查仓库
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0 # lastUpdated 需要完整提交历史
+
+      # 版本要与本机生成 pnpm-lock.yaml 的 pnpm 一致，避免 lockfile 差异导致安装失败
+      - name: 设置 pnpm 为包管理器
+        uses: pnpm/setup@v2
+        with:
+          version: 12.10.1
+          install: false
+      # pnpm store 缓存只留这一处：pnpm/setup 的 cache 缓存的是同一个目录
+      - name: 安装 Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 26
+          cache: pnpm
+      - name: 安装依赖
+        run: pnpm install --frozen-lockfile
+      - name: 类型检查
+        run: pnpm exec tsc --noEmit
+      - name: 打包网页
+        run: pnpm build
+        env:
+          SITE_URL: https://music.bddxg.top
+      - name: 发布到腾讯云
+        uses: easingthemes/ssh-deploy@v6
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
+          ARGS: '-avzrc --delete'
+          # 末尾斜杠表示复制目录内容而非目录本身
+          SOURCE: 'docs/.vitepress/dist/'
+          REMOTE_HOST: ${{ secrets.REMOTE_TXHOST }}
+          REMOTE_USER: 'root'
+          REMOTE_PORT: ${{ secrets.REMOTE_PORT }}
+          TARGET: '/opt/1panel/www/sites/music.bddxg.top/index'
