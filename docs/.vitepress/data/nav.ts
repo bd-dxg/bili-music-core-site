@@ -7,7 +7,6 @@ import { ISSUES_URL, REPO_URL } from './site'
  */
 export const themeConfig: DefaultTheme.Config = {
   nav: [{ text: '首页', link: '/' }],
-  search: { provider: 'local' },
   outline: { level: [2, 3], label: '本页目录' },
   docFooter: { prev: '上一篇', next: '下一篇' },
   lastUpdated: { text: '最后更新于', formatOptions: { dateStyle: 'medium' } },
