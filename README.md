@@ -1,6 +1,6 @@
 # 项目说明
 
-bili-music-core 的产品官网，只有一个首页。VitePress + Vue 3，简体中文单语言。
+bili-music-core 的产品官网，包含首页与隐私声明页。VitePress + Vue 3，简体中文单语言。
 
 产品事实集中在 `docs/.vitepress/data/`（见下表），组件与页面只取数、不写死数字或文字。
 
@@ -23,7 +23,7 @@ pnpm exec tsc --noEmit # 类型检查（strict）
 | `data/release.ts` | 「这次改了什么」的条目（取自产品仓库 `docs/release-notes/`） |
 | `data/copy/types.ts` | 文案接口 |
 | `data/copy/zh.ts` | 首页全部文字 |
-| `data/nav.ts` | nav / 搜索框 / 页脚 / 404 等 VitePress 自己渲染的文字 |
+| `data/nav.ts` | nav / 页脚 / 404 等 VitePress 自己渲染的文字 |
 
 原则：数字、链接、尺寸只在 data 层写一次，组件里不出现硬编码。
 

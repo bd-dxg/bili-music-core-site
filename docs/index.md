@@ -12,6 +12,6 @@ hero:
       text: 下载
       link: '#bmc-download-title'
     - theme: alt
-      text: GitHub
-      link: https://github.com/bd-dxg/bili-music-core
+      text: 隐私声明
+      link: /privacy
 ---
